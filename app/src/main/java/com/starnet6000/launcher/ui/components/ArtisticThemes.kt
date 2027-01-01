@@ -1023,9 +1023,9 @@ private fun StadiumThemeLayout(
                         border = ClickableSurfaceDefaults.border(
                             border = Border(
                                 BorderStroke(if (selected) 2.5.dp else 1.5.dp, if (selected) StbColors.GoldLight else Color(0x88FFFFFF)),
-                                SplitShieldShape
+                                shape = SplitShieldShape
                             ),
-                            focusedBorder = Border(BorderStroke(3.dp, Color.White), SplitShieldShape)
+                            focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = SplitShieldShape)
                         ),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Color.Transparent,
@@ -1317,8 +1317,8 @@ private fun StreetSignBadge(
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.07f),
         border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(2.dp, Color.White), RoundedCornerShape(10.dp)),
-            focusedBorder = Border(BorderStroke(3.dp, StbColors.GoldLight), RoundedCornerShape(10.dp))
+            border = Border(BorderStroke(2.dp, Color.White), shape = RoundedCornerShape(10.dp)),
+            focusedBorder = Border(BorderStroke(3.dp, StbColors.GoldLight), shape = RoundedCornerShape(10.dp))
         ),
         colors = ClickableSurfaceDefaults.colors(containerColor = bg, contentColor = fg, focusedContainerColor = Color.White, focusedContentColor = Color(0xFF0F172A))
     ) {

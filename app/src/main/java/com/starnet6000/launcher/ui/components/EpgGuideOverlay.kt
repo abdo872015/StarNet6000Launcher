@@ -429,9 +429,9 @@ private fun CurtainGuideView(
                 border = ClickableSurfaceDefaults.border(
                     border = Border(
                         BorderStroke(if (expanded) 2.5.dp else 1.dp, if (expanded) StbColors.GoldLight else Color(0x38FFFFFF)),
-                        RoundedCornerShape(18.dp)
+                        shape = RoundedCornerShape(18.dp)
                     ),
-                    focusedBorder = Border(BorderStroke(3.dp, Color.White), RoundedCornerShape(18.dp))
+                    focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(18.dp))
                 ),
                 colors = ClickableSurfaceDefaults.colors(containerColor = movie.colorEnd, focusedContainerColor = movie.colorEnd)
             ) {
@@ -521,8 +521,8 @@ private fun TimelineGridGuideView(
                     focusedContentColor = Color.White
                 ),
                 border = ClickableSurfaceDefaults.border(
-                    border = Border(BorderStroke(1.dp, if (selected) StbColors.GoldLight else Color(0x28FFFFFF)), RoundedCornerShape(14.dp)),
-                    focusedBorder = Border(BorderStroke(2.5.dp, Color.White), RoundedCornerShape(14.dp))
+                    border = Border(BorderStroke(1.dp, if (selected) StbColors.GoldLight else Color(0x28FFFFFF)), shape = RoundedCornerShape(14.dp)),
+                    focusedBorder = Border(BorderStroke(2.5.dp, Color.White), shape = RoundedCornerShape(14.dp))
                 )
             ) {
                 Row(

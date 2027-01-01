@@ -165,9 +165,9 @@ fun AiRightSidebar(
                     border = ClickableSurfaceDefaults.border(
                         border = Border(
                             BorderStroke(1.dp, if (themeStyle == LauncherThemeStyle.STADIUM) Color(0x4060A5FA) else Color(0x22000000)),
-                            buttonShape
+                            shape = buttonShape
                         ),
-                        focusedBorder = Border(BorderStroke(2.dp, Color.White), buttonShape)
+                        focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = buttonShape)
                     )
                 ) {
                     Column(
@@ -405,8 +405,8 @@ fun LiveChannelPipCard(
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(14.dp)),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
         border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(2.dp, Color(0xCCFFFFFF)), RoundedCornerShape(14.dp)),
-            focusedBorder = Border(BorderStroke(3.dp, StbColors.GoldLight), RoundedCornerShape(14.dp))
+            border = Border(BorderStroke(2.dp, Color(0xCCFFFFFF)), shape = RoundedCornerShape(14.dp)),
+            focusedBorder = Border(BorderStroke(3.dp, StbColors.GoldLight), shape = RoundedCornerShape(14.dp))
         ),
         glow = ClickableSurfaceDefaults.glow(
             focusedGlow = Glow(elevationColor = StbColors.Gold.copy(alpha = 0.65f), elevation = 16.dp)
@@ -537,8 +537,8 @@ fun FavoriteAppsPillStrip(
                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
                 border = ClickableSurfaceDefaults.border(
-                    border = Border(BorderStroke(1.dp, Color(0x30FFFFFF)), RoundedCornerShape(10.dp)),
-                    focusedBorder = Border(BorderStroke(2.5.dp, Color.White), RoundedCornerShape(10.dp))
+                    border = Border(BorderStroke(1.dp, Color(0x30FFFFFF)), shape = RoundedCornerShape(10.dp)),
+                    focusedBorder = Border(BorderStroke(2.5.dp, Color.White), shape = RoundedCornerShape(10.dp))
                 ),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = Color(0xFF141B2D),
@@ -600,9 +600,9 @@ fun MoviePosterCard(
         border = ClickableSurfaceDefaults.border(
             border = Border(
                 BorderStroke(if (isSelected) 2.5.dp else 1.dp, if (isSelected) StbColors.GoldLight else Color(0x38FFFFFF)),
-                RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(12.dp)
             ),
-            focusedBorder = Border(BorderStroke(3.dp, Color.White), RoundedCornerShape(12.dp))
+            focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(12.dp))
         ),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = movie.colorEnd,

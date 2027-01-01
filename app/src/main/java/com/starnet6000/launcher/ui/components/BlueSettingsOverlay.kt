@@ -476,9 +476,9 @@ private fun ScreenStylePage(
                         border = ClickableSurfaceDefaults.border(
                             border = Border(
                                 BorderStroke(if (selected) 2.5.dp else 1.dp, if (selected) StbColors.GoldLight else Color(0x38FFFFFF)),
-                                RoundedCornerShape(14.dp)
+                                shape = RoundedCornerShape(14.dp)
                             ),
-                            focusedBorder = Border(BorderStroke(3.dp, Color.White), RoundedCornerShape(14.dp))
+                            focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(14.dp))
                         ),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = swatch,
@@ -544,9 +544,9 @@ private fun GuideStylePage(
                         border = ClickableSurfaceDefaults.border(
                             border = Border(
                                 BorderStroke(if (selected) 2.5.dp else 1.dp, if (selected) StbColors.GoldLight else Color(0x38FFFFFF)),
-                                RoundedCornerShape(16.dp)
+                                shape = RoundedCornerShape(16.dp)
                             ),
-                            focusedBorder = Border(BorderStroke(3.dp, Color.White), RoundedCornerShape(16.dp))
+                            focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(16.dp))
                         ),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = if (selected) Color(0xFF1D4ED8) else Color(0x22FFFFFF),
@@ -591,8 +591,8 @@ private fun ColorPresetsPage(
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(16.dp)),
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1.07f),
                     border = ClickableSurfaceDefaults.border(
-                        border = Border(BorderStroke(if (selected) 3.dp else 1.dp, if (selected) StbColors.GoldLight else Color(0x44FFFFFF)), RoundedCornerShape(16.dp)),
-                        focusedBorder = Border(BorderStroke(3.dp, Color.White), RoundedCornerShape(16.dp))
+                        border = Border(BorderStroke(if (selected) 3.dp else 1.dp, if (selected) StbColors.GoldLight else Color(0x44FFFFFF)), shape = RoundedCornerShape(16.dp)),
+                        focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(16.dp))
                     ),
                     colors = ClickableSurfaceDefaults.colors(containerColor = preset.bgColor, contentColor = Color.White, focusedContainerColor = preset.cardColor, focusedContentColor = Color.White)
                 ) {
@@ -673,8 +673,8 @@ private fun SatellitesPage(
                             focusedContentColor = Color(0xFF0A1628)
                         ),
                         border = ClickableSurfaceDefaults.border(
-                            border = Border(BorderStroke(1.dp, if (enabled) StbColors.GoldLight else Color(0x28FFFFFF)), RoundedCornerShape(12.dp)),
-                            focusedBorder = Border(BorderStroke(2.5.dp, Color.White), RoundedCornerShape(12.dp))
+                            border = Border(BorderStroke(1.dp, if (enabled) StbColors.GoldLight else Color(0x28FFFFFF)), shape = RoundedCornerShape(12.dp)),
+                            focusedBorder = Border(BorderStroke(2.5.dp, Color.White), shape = RoundedCornerShape(12.dp))
                         )
                     ) {
                         Row(
@@ -852,8 +852,8 @@ private fun TeamsAndLeaguesPage(
                                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
                                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
                                 border = ClickableSurfaceDefaults.border(
-                                    border = Border(BorderStroke(if (isFav) 2.dp else 1.dp, if (isFav) StbColors.GoldLight else Color(0x28FFFFFF)), RoundedCornerShape(12.dp)),
-                                    focusedBorder = Border(BorderStroke(2.5.dp, Color.White), RoundedCornerShape(12.dp))
+                                    border = Border(BorderStroke(if (isFav) 2.dp else 1.dp, if (isFav) StbColors.GoldLight else Color(0x28FFFFFF)), shape = RoundedCornerShape(12.dp)),
+                                    focusedBorder = Border(BorderStroke(2.5.dp, Color.White), shape = RoundedCornerShape(12.dp))
                                 ),
                                 colors = ClickableSurfaceDefaults.colors(
                                     containerColor = if (isFav) Color(0x6615803D) else Color(0x1EFFFFFF),
@@ -1061,8 +1061,8 @@ private fun FontAndLanguagePage(
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(14.dp)),
                         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
                         border = ClickableSurfaceDefaults.border(
-                            border = Border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) StbColors.GoldLight else Color(0x30FFFFFF)), RoundedCornerShape(14.dp)),
-                            focusedBorder = Border(BorderStroke(2.5.dp, Color.White), RoundedCornerShape(14.dp))
+                            border = Border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) StbColors.GoldLight else Color(0x30FFFFFF)), shape = RoundedCornerShape(14.dp)),
+                            focusedBorder = Border(BorderStroke(2.5.dp, Color.White), shape = RoundedCornerShape(14.dp))
                         ),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = if (selected) Color(0xFF1E3A8A) else Color(0x20FFFFFF),

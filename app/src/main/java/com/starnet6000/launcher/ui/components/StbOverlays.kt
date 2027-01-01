@@ -607,7 +607,7 @@ private fun OverlayActionRow(
             focusedContentColor = StbColors.DeepNight
         ),
         border = ClickableSurfaceDefaults.border(
-            focusedBorder = Border(BorderStroke(2.dp, StbColors.GoldLight), RoundedCornerShape(12.dp))
+            focusedBorder = Border(BorderStroke(2.dp, StbColors.GoldLight), shape = RoundedCornerShape(12.dp))
         )
     ) {
         Row(

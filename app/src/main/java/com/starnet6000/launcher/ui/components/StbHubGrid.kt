@@ -62,8 +62,8 @@ fun StbCompactAppCard(
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(14.dp)),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.07f),
         border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, Color(0x24FFFFFF)), RoundedCornerShape(14.dp)),
-            focusedBorder = Border(BorderStroke(2.5.dp, Color.White), RoundedCornerShape(14.dp))
+            border = Border(BorderStroke(1.dp, Color(0x24FFFFFF)), shape = RoundedCornerShape(14.dp)),
+            focusedBorder = Border(BorderStroke(2.5.dp, Color.White), shape = RoundedCornerShape(14.dp))
         ),
         glow = ClickableSurfaceDefaults.glow(
             focusedGlow = Glow(elevationColor = app.accentColor.copy(alpha = 0.65f), elevation = 14.dp)

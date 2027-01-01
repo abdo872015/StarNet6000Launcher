@@ -43,8 +43,8 @@ fun StbChipButton(
             focusedContentColor = StbColors.DeepNight
         ),
         border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, Color(0x34FFFFFF)), RoundedCornerShape(50)),
-            focusedBorder = Border(BorderStroke(2.dp, Color.White), RoundedCornerShape(50))
+            border = Border(BorderStroke(1.dp, Color(0x34FFFFFF)), shape = RoundedCornerShape(50)),
+            focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = RoundedCornerShape(50))
         )
     ) {
         Row(
