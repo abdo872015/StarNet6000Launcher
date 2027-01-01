@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -23,7 +23,17 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          set +e
+          ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1
+          RC=$?
+          cat build.log
+          if [ $RC -ne 0 ]; then
+            grep -E "^(e: |FAILURE:|> |Caused by:)" build.log | head -n 25 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit $RC
+          fi
 
       - name: Upload StarNet 6000 APK
         uses: actions/upload-artifact@v4

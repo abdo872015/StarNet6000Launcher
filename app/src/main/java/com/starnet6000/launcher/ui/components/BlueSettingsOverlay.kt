@@ -900,6 +900,12 @@ private fun TeamsAndLeaguesPage(
 /* ============================================================================
  * 7. VISIBLE ELEMENTS (Exact 10 Toggles + Auto-Boot DVB)
  * ============================================================================ */
+private data class VisToggleItem(
+    val label: String,
+    val checked: Boolean,
+    val updater: (VisibleElementsConfig) -> VisibleElementsConfig
+)
+
 @Composable
 private fun VisibleElementsPage(
     settings: StbLauncherSettings,
@@ -910,27 +916,27 @@ private fun VisibleElementsPage(
     val v = settings.visibleElements
 
     val toggles = listOf(
-        Triple(strings.visPrayer, v.showPrayer) { cfg: VisibleElementsConfig -> cfg.copy(showPrayer = !cfg.showPrayer) },
-        Triple(strings.visWeather, v.showWeather) { cfg: VisibleElementsConfig -> cfg.copy(showWeather = !cfg.showWeather) },
-        Triple(strings.visDate, v.showDate) { cfg: VisibleElementsConfig -> cfg.copy(showDate = !cfg.showDate) },
-        Triple(strings.visClock, v.showClock) { cfg: VisibleElementsConfig -> cfg.copy(showClock = !cfg.showClock) },
-        Triple(strings.visClock12, v.use12HourClock) { cfg: VisibleElementsConfig -> cfg.copy(use12HourClock = !cfg.use12HourClock) },
-        Triple(strings.visNetUsb, v.showNetworkAndUsb) { cfg: VisibleElementsConfig -> cfg.copy(showNetworkAndUsb = !cfg.showNetworkAndUsb) },
-        Triple(strings.visDhikr, v.showDhikr) { cfg: VisibleElementsConfig -> cfg.copy(showDhikr = !cfg.showDhikr) },
-        Triple(strings.visAutoScroll, v.autoScrollCards) { cfg: VisibleElementsConfig -> cfg.copy(autoScrollCards = !cfg.autoScrollCards) },
-        Triple(strings.visPrayerAlert, v.prayerAlertOverlay) { cfg: VisibleElementsConfig -> cfg.copy(prayerAlertOverlay = !cfg.prayerAlertOverlay) },
-        Triple(strings.visPrayerSound, v.prayerAlertSound) { cfg: VisibleElementsConfig -> cfg.copy(prayerAlertSound = !cfg.prayerAlertSound) }
+        VisToggleItem(strings.visPrayer, v.showPrayer) { cfg -> cfg.copy(showPrayer = !cfg.showPrayer) },
+        VisToggleItem(strings.visWeather, v.showWeather) { cfg -> cfg.copy(showWeather = !cfg.showWeather) },
+        VisToggleItem(strings.visDate, v.showDate) { cfg -> cfg.copy(showDate = !cfg.showDate) },
+        VisToggleItem(strings.visClock, v.showClock) { cfg -> cfg.copy(showClock = !cfg.showClock) },
+        VisToggleItem(strings.visClock12, v.use12HourClock) { cfg -> cfg.copy(use12HourClock = !cfg.use12HourClock) },
+        VisToggleItem(strings.visNetUsb, v.showNetworkAndUsb) { cfg -> cfg.copy(showNetworkAndUsb = !cfg.showNetworkAndUsb) },
+        VisToggleItem(strings.visDhikr, v.showDhikr) { cfg -> cfg.copy(showDhikr = !cfg.showDhikr) },
+        VisToggleItem(strings.visAutoScroll, v.autoScrollCards) { cfg -> cfg.copy(autoScrollCards = !cfg.autoScrollCards) },
+        VisToggleItem(strings.visPrayerAlert, v.prayerAlertOverlay) { cfg -> cfg.copy(prayerAlertOverlay = !cfg.prayerAlertOverlay) },
+        VisToggleItem(strings.visPrayerSound, v.prayerAlertSound) { cfg -> cfg.copy(prayerAlertSound = !cfg.prayerAlertSound) }
     )
 
     LazyColumn(verticalArrangement = Arrangement.spacedBy(7.dp)) {
         item {
             Text(text = strings.navVisibleElements, color = StbColors.GoldLight, fontSize = 16.sp, fontWeight = FontWeight.Black)
         }
-        items(toggles) { (label, checked, updater) ->
+        items(toggles) { item ->
             SettingsToggleRow(
-                label = label,
-                checked = checked,
-                onToggle = { onUpdateVisibleElements(updater) }
+                label = item.label,
+                checked = item.checked,
+                onToggle = { onUpdateVisibleElements(item.updater) }
             )
         }
         item {
