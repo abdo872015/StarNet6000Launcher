@@ -2,7 +2,7 @@ name: Build StarNet 6000 APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ '**' ]
   workflow_dispatch:
 
 jobs:
